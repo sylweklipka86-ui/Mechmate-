@@ -278,7 +278,7 @@ def main():
     )
     parser.add_argument(
         "--images",
-        default=str(Path.home() / "Pictures" / "Camera Roll"),
+        default=r"C:\Users\Gracz\Pictures\Camera Roll",
         help="Folder ze zdjęciami",
     )
     parser.add_argument(
