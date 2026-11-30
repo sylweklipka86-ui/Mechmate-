@@ -2,6 +2,9 @@ import argparse
 from collections import Counter, deque
 from pathlib import Path
 import shutil
+import serial
+import time
+ 
 
 import chess
 import chess.engine
@@ -46,6 +49,25 @@ def find_stockfish_executable(requested_path=None):
         "z parametrem --stockfish sciezka\\do\\stockfish.exe."
     )
 
+def send_move_to_esp32(connection, move):
+    command = f"MOVE {move.uci()}\n"
+    connection.write(command.encode("utf-8"))
+    connection.flush()
+
+    for _ in range(3):
+        response = connection.readline().decode(errors="replace").strip()
+
+        if response:
+            print("ESP32:", response)
+
+        if response == "OK":
+            return True
+
+        if response.startswith("ERROR"):
+            return False
+
+    print("Brak odpowiedzi ESP32.")
+    return False
 
 def get_stockfish_move(engine, board, think_time):
     result = engine.play(board, chess.engine.Limit(time=think_time))
@@ -471,6 +493,11 @@ def main():
     )
     parser.add_argument("--camera", type=int, default=0, help="Numer kamerki")
     parser.add_argument(
+        "--esp32-port",
+        default="COM8",
+        help="Port szeregowy ESP32 (domyslnie COM8)",
+    )
+    parser.add_argument(
         "--model", default=str(DOMYSLNY_MODEL), help="Wytrenowany model YOLO",
     )
     parser.add_argument(
@@ -512,6 +539,8 @@ def main():
         raise SystemExit(f"Nie mozna uruchomic Stockfisha: {error}") from error
     print(f"Stockfish: {stockfish_path}")
 
+
+
     camera = cv2.VideoCapture(args.camera)
     if not camera.isOpened():
         engine.quit()
@@ -521,6 +550,20 @@ def main():
     camera_width = int(camera.get(cv2.CAP_PROP_FRAME_WIDTH))
     camera_height = int(camera.get(cv2.CAP_PROP_FRAME_HEIGHT))
     print(f"Rozdzielczosc kamerki: {camera_width}x{camera_height}")
+
+    try:
+        esp32_connection = serial.Serial(
+            args.esp32_port, baudrate=115200, timeout=1,
+        )
+    except serial.SerialException as error:
+        camera.release()
+        engine.quit()
+        raise SystemExit(
+            f"Nie mozna otworzyc portu ESP32 {args.esp32_port}: {error}"
+        ) from error
+    time.sleep(3)
+    esp32_connection.reset_input_buffer()
+    print(f"ESP32: polaczono przez {args.esp32_port} (115200 baud).")
 
     board = chess.Board()
     move_history = []
@@ -670,10 +713,24 @@ def main():
                                 f"{robot_san} ({robot_move.uci()})"
                             )
                             print(f"Robot (Stockfish): {robot_suggestion}")
-                            status = (
-                                f"Wykonaj ruch robota: {robot_suggestion}. "
-                                "Kamera wykryje go automatycznie."
-                            )
+                            try:
+                                sent = send_move_to_esp32(
+                                    esp32_connection, robot_move,
+                                )
+                            except (serial.SerialException, OSError) as error:
+                                raise SystemExit(
+                                    f"Nie udalo sie wyslac ruchu do ESP32: {error}"
+                                ) from error
+                            if sent:
+                                status = (
+                                    f"Wyslano do ESP32: {robot_suggestion}. "
+                                    "Kamera wykryje wykonanie ruchu."
+                                )
+                            else:
+                                status = (
+                                    f"Stockfish: {robot_suggestion}; "
+                                    "ESP32 nie potwierdzilo ruchu."
+                                )
                     reference_board = np.median(
                         np.stack(board_images), axis=0,
                     ).astype(np.uint8)
@@ -835,6 +892,7 @@ def main():
     finally:
         camera.release()
         engine.quit()
+        esp32_connection.close()
         cv2.destroyAllWindows()
 
 
