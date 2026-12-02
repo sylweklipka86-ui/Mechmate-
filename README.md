@@ -1,5 +1,5 @@
 # ♟️ KnightShift
-### A Robotic Chess Player
+## A Robotic Chess Player
 
 ## What is KnightShift?
 
@@ -23,7 +23,7 @@ The chess software is able to analyse the board, detect moves, update the game s
 
 I designed the robotic arm in FreeCAD. Most of its parts will be 3D-printed, with metal screws and other hardware used for assembly.
 
-### Current progress
+## Current progress
 
 - Designed the main mechanical parts in FreeCAD.
 - Created and assembled the gripper.
@@ -33,7 +33,7 @@ I designed the robotic arm in FreeCAD. Most of its parts will be 3D-printed, wit
 - Added a mounting hole for the DC power connector.
 - Continued improving the design of the arm and its joints.
 
-### Gripper test
+## Gripper test
 
 I printed and assembled the gripper to check if it could actually pick up a chess piece. The test was successful.
 
@@ -54,7 +54,7 @@ Planned components:
 - External power supply for the servos.
 - DC-DC converters for the power supply.
 
-### PCB Design Decision
+## PCB Design Decision
 
 I was thinking to make  a custom PCB for KnightShift  but I decided to use  modules instead.
 
@@ -63,7 +63,7 @@ With the recent changes to EU import fees, ordering small electronic parts from 
 Since the ESP32-S3, PCA9685 and power converters are already available as separate modules I decided that using them would be a more practical solution for this version of KnightShift.
 I still prepared a wiring schematic in KiCad to document the connections between the modules. This means the project has an electronics design even though it does not include a custom PCB or Gerber files.
 
-### Electronics documentation
+## Electronics documentation
 
 - [KiCad schematic (PDF)](Schematics/KngihtSHift.kicad.pdf)
 
@@ -100,7 +100,7 @@ The next step is to connect this firmware with the main Python software using US
 
 ## Project Structure
 
-- `Assamble/` - the assamble file from FreeCAD.- [FreeCAD assembly file](Assamble/ramie 2.FCStd)
+- `Assamble/` - the assamble file from FreeCAD.
 - `Step/` - Step files.
 - `CAD/` – FreeCAD models and exported 3D parts as stl to visualy see the parts.
 - `Schematics/` – KiCad schematics.
