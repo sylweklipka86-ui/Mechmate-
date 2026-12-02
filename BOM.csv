@@ -12,7 +12,7 @@ Purchase,9,Ball Bearing,"Codex 608-2RS, 8x22x7mm",3,0.45,1.35,1.79,5.37,https://
 Purchase,10,DC-DC Converter,"MP1584EN step-down module, adjusted to 5V",1,0.97,0.97,3.89,3.89,https://allegro.pl/produkt/przetwornica-mikrobot-przetwornica-dc-dc-step-down-lm2596-3a-mp1584-a19fd948-9505-47b3-bdbd-682e18b08bc7?offerId=11435525367,5V ESP32-S3 power supply
 Owned,11,Microcontroller,"ESP32-S3-DevKitC-1",1,,,,,,Main controller
 Owned,12,Wiring,"Jumper wires and power wiring",1,,,,,,Electrical connections
-Owned,13,3D Printing Equipment,"3D printer and PLA/PETG filament",1,,,,,,Mechanical parts
+Owned,13,3D Printing Equipment,"3D printer  filament",1,,,,,,Mechanical parts
 Owned,14,Camera and Chessboard,"Camera and chessboard",1,,,,,,Board and piece recognition
-Subtotal (items+delivery costs),,,,,,64.16,,256.45,,
+Grand Total ,,,,,,64.16,,256.45,,
 Shipping,1,Delivery costs,Shipping from multiple suppliers,1,18.38,18.38,73.50,73.50,N/A,Delivery of purchased components
