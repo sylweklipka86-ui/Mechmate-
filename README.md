@@ -79,7 +79,7 @@ libraries used:
 - **python-chess** – chess rules, game state and move validation.
 - **Stockfish** – chess engine.
 
-### Current software progress
+## What i have
 
 - Capturing and analysing the chessboard.
 - Detecting chess pieces and human moves.
@@ -100,7 +100,7 @@ The next step is to connect this firmware with the main Python software using US
 
 ## Project Structure
 
-- `Assamble/` - the assamble file from FreeCAD.
+- `Assamble/` - the assamble file from FreeCAD.- [KiCad schematic (PDF)](Schematics/KngihtSHift.kicad.pdf)
 - `Step/` - 3D parts from project.
 - `CAD/` – FreeCAD models and exported 3D parts as stl to visualy see the parts.
 - `Schematics/` – KiCad schematics.
