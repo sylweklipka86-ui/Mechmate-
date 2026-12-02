@@ -101,7 +101,7 @@ The next step is to connect this firmware with the main Python software using US
 ## Project Structure
 
 - `Assamble/` - the assamble file from FreeCAD.
-- `Step/` - Step files.
+- `STEP/` - Step files.
 - `CAD/` – FreeCAD models and exported 3D parts as stl to visualy see the parts.
 - `Schematics/` – KiCad schematics.
 - `Code/` – Python software and ESP32 codes.
