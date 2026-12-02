@@ -3,115 +3,133 @@
 
 ## What is KnightShift?
 
-KnightShift is a robotic system designed to play chess against a human. It uses a robotic arm to move real chess pieces on a physical chessboard.
+KnightShift is a project where I am building a robot that can play chess against a human. The robot will use a camera to scan the chessboard and a robotic arm to move real chess pieces on a board.
 
-The project combines mechanical engineering, electronics, computer vision and programming.
+I wanted to combine my interests chess and engineering to build my first serious project and when i saw a hack club i decided to join and try my best to make something that will realy work.
+## How does it work?
 
-## Why did I make this project?
+The general idea is:
 
-I enjoy chess, robotics and engineering, so I wanted to combine these interests into one project.
+1. A camera takes a picture of the chessboard.
+2. The software analyses the board and detects the human player's move.
+3. The current game position is updated.
+4. Stockfish calculates the robot's next move.
+5. The software converts the move into a command for the robotic arm.
+6. The arm picks up the chess piece and moves it to the correct square.
 
-My goal is to build a robot that can analyse a chess game, choose its own moves and physically move chess pieces on the board.
-
-## How will it work?
-
-1. A camera captures the chessboard.
-2. The software analyses the board and detects the human player's moves.
-3. The game state is updated.
-4. Stockfish calculates the robot's response.
-5. The software determines the movement for the robotic arm.
-6. The robotic arm picks up and moves the chess piece.
-
-The chess software is already able to analyse the board, detect moves, update the game state and calculate the robot's next move. Physical integration with the robotic arm is still in development.
+The chess software is able to analyse the board, detect moves, update the game state and calculate Stockfish's response. I am now working on connecting it with the physical robot.
 
 ## Mechanical Design
 
-The robotic arm is designed in FreeCAD and will be mainly 3D-printed.
+I designed the robotic arm in FreeCAD. Most of its parts will be 3D-printed, with metal screws and other hardware used for assembly.
 
 ### Current progress
 
-- Main mechanical components designed in FreeCAD.
-- Gripper mechanism 3D-printed and assembled.
-- Gripper successfully tested by picking up and lifting a chess piece.
-- Cable-routing paths designed for the moving joints.
-- Electronics compartment designed inside the base.
-- Mounting hole for the DC power jack added.
-- Further mechanical improvements and integration are in progress.
+- Designed the main mechanical parts in FreeCAD.
+- Created and assembled the gripper.
+- Tested the gripper by picking up and lifting a real chess piece.
+- Added cable-routing paths to the arm.
+- Designed the electronics compartment inside the base.
+- Added a mounting hole for the DC power connector.
+- Continued improving the design of the arm and its joints.
 
 ### Gripper test
 
-The gripper has been physically tested and successfully lifted a chess piece.
+I printed and assembled the gripper to check if it could actually pick up a chess piece. The test was successful.
 
 ![Gripper lifting a chess piece](Images/gripper_test.jpg)
+
 ![KnightShift robotic arm assembly](Images/asamble2.png)
 
 ## Electronics
 
-The robot will use an ESP32 development board as its main controller.
+The ESP32-S3 will be the main controller of the robotic arm. It will receive commands from the computer and control the servos through a PCA9685 module.
 
-Planned electronic components:
+Planned components:
 
-- ESP32-S3 – main controller.
-- PCA9685 – servo controller module.
+- ESP32-S3 – main microcontroller.
+- PCA9685 – servo controller.
 - MG996R servos – main arm joints.
 - MG90S servos – smaller joints and gripper.
 - External power supply for the servos.
+- DC-DC converters for the power supply.
 
-Instead of designing a custom PCB, I decided to use ready-made electronic modules and create a wiring schematic in KiCad. This schematic will document how the components are connected.
+### PCB Design Decision
+
+I was thinking to make  a custom PCB for KnightShift  but I decided to use  modules instead.
+
+The main reason was the limited time available for the project. Designing, checking and ordering a custom PCB would require additional time. I also had to consider the cost of ordering components and PCBs from abroad.
+With the recent changes to EU import fees, ordering small electronic parts from platforms such as AliExpress can also become more expensive.
+Since the ESP32-S3, PCA9685 and power converters are already available as separate modules I decided that using them would be a more practical solution for this version of KnightShift.
+I still prepared a wiring schematic in KiCad to document the connections between the modules. This means the project has an electronics design even though it does not include a custom PCB or Gerber files.
 
 ### Electronics documentation
 
-- [PDF schematic](Schematics/KngihtSHift.kicad.pdf)
+- [KiCad schematic (PDF)](Schematics/KngihtSHift.kicad.pdf)
 
 ## Software
 
-The software is written in Python and uses computer vision and chess-engine libraries.
+The main software is written in Python. It handles the chessboard image, detects moves and uses Stockfish to calculate the robot's response.
 
-Main technologies:
+libraries used:
 
-- OpenCV – image processing and chessboard analysis.
-- YOLO – object detection.
-- python-chess – chess game logic and move validation.
-- Stockfish – chess engine used to calculate moves.
+- **Python** – main programming language.
+- **OpenCV** – image processing.
+- **YOLO** – chess piece detection.
+- **python-chess** – chess rules, game state and move validation.
+- **Stockfish** – chess engine.
 
-### Current software capabilities
+### Current software progress
 
 - Capturing and analysing the chessboard.
-- Detecting human moves.
-- Updating the game state.
-- Calculating the robot's response using Stockfish.
-- Displaying the move that the robotic arm should perform.
+- Detecting chess pieces and human moves.
+- Updating the game position.
+- Checking moves using python-chess.
+- Calculating the robot's response with Stockfish.
+- Determining which move should be performed by the robotic arm.
 
-The next step is connecting the software with the physical robotic arm.
+## ESP32 Communication
+
+I also started working on communication between the computer and the ESP32-S3.
+
+I wrote firmware in MicroPython that can receive text commands, check their format and respond to them. For example, the command MOVE e2e4 represents a move from square e2 to e4.
+
+The firmware also supports commands such as PING and STATUS, which are useful for testing. I tested the command system using Thonny.
+
+The next step is to connect this firmware with the main Python software using USB Serial communication. After that, I will work on sending movement commands to the robotic arm.
 
 ## Project Structure
 
-- `CAD/` – 3D models and mechanical designs.
-- `Schematics/` – KiCad wiring schematics.
-- `Code/` – software and firmware.
+- `Assamble/` - the assamble file from FreeCAD.
+- `Step/` - 3D parts from project.
+- `CAD/` – FreeCAD models and exported 3D parts as stl to visualy see the parts.
+- `Schematics/` – KiCad schematics.
+- `Code/` – Python software and ESP32 codes.
 - `Images/` – project photos and screenshots.
 
 ## Current Status
 
 **Work in progress.**
 
-The chess software is already able to analyse the board and calculate the robot's next move. The gripper has also been physically tested and successfully lifted a chess piece.
+The chess software can already analyse the board and calculate the robot's next move. I have also designed most of the mechanical parts and tested the gripper with a real chess piece.
 
-I am currently working on the electronics documentation and integrating the mechanical and electronic systems.
+The ESP32 firmware can process test commands, but the complete communication with the computer and servo control are still being developed.
 
-### Next Steps
+There is still quite a lot to do, especially with assembling and calibrating the arm, but the main parts of the project are coming together.
 
+## Next Steps
 
-
-- Print 3d parts and assemble the arm:)
-- Connect the robotic arm with the chess software.
-- Calibrate the arm and test physical chess moves.
+- Print the remaining 3D parts.
+- Assemble the robotic arm.
+- Connect the ESP32 with the main Python software.
+- Connect and test the PCA9685 servo driver.
+- Calibrate the arm.
+- Test moving chess pieces on the physical board.
 
 ## Demo
 
-Videos and additional demonstrations will be added as the project develops.
+Videos  will be added when the robot is ready.
 
 ## Author
 
-Created by me as part of **Hack Club Fallen**.
-.
+Created by me as part of **Hack Club Fallen**:).
