@@ -61,7 +61,7 @@ I was thinking to make  a custom PCB for KnightShift  but I decided to use  modu
 The main reason was the limited time available for the project. Designing, checking and ordering a custom PCB would require additional time. I also had to consider the cost of ordering components and PCBs from abroad.
 With the recent changes to EU import fees, ordering small electronic parts from platforms such as AliExpress can also become more expensive.
 Since the ESP32-S3, PCA9685 and power converters are already available as separate modules I decided that using them would be a more practical solution for this version of KnightShift.
-I still prepared a wiring schematic in KiCad to document the connections between the modules. This means the project has an electronics design even though it does not include a custom PCB or Gerber files.
+I still prepared a wiring schematic in KiCad to document the connections between the modules. This means the project has an electronics design even though it does not include a custom PCB or Gerber files.I also had to consider the cost of ordering components and PCBs from abroad. Recent changes to EU import rules can add extra costs to small orders from platforms such as AliExpress.
 
 ## Electronics documentation
 
